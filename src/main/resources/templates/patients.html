@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Пациенты</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="page">
+    <header class="hero">
+        <div class="hero-layer"></div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2;">
+            <span class="hero-badge">Пациентам — внимание, врачам — контроль</span>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span sec:authentication="name" style="font-weight: 600; font-size: 0.9rem; rgba(255,255,255,0.9);">User</span>
+                <form th:action="@{/logout}" method="post" style="margin: 0;">
+                   <button type="submit" class="button ghost" style="padding: 0.4rem 1rem; font-size: 0.85rem;">Выход</button>
+                </form>
+            </div>
+        </div>
+        <h1>Центр мониторинга пациентов</h1>
+        <p class="hero-subtitle">Современная панель с удобным управлением карточками пациентов и быстрым доступом ко всем данным.</p>
+        <div class="hero-actions">
+            <a sec:authorize="hasRole('ADMIN')" class="button accent" href="#patient-form">Добавить пациента</a>
+            <a class="button ghost" href="#patient-table">Перейти к списку</a>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="metrics">
+            <article class="metric-card">
+                <span>Всего пациентов</span>
+                <strong th:text="${#lists.size(patients)}">0</strong>
+                <small>актуально на текущий момент</small>
+            </article>
+            <article class="metric-card" sec:authorize="hasRole('ADMIN')">
+                <span>Текущий режим</span>
+                <strong th:text="${editing} ? 'Редактирование' : 'Добавление'">Добавление</strong>
+                <small>управляйте профилями в один клик</small>
+            </article>
+            <article class="metric-card highlight">
+                <span>Безопасное хранение</span>
+                <strong>100%</strong>
+                <small>данные защищены и доступны только вам</small>
+            </article>
+        </section>
+
+        <section sec:authorize="hasRole('ADMIN')" class="card form-card" id="patient-form">
+            <div class="section-header">
+                <div>
+                    <h2 th:text="${editing} ? 'Редактирование пациента' : 'Добавление пациента'">Добавление пациента</h2>
+                    <p>Заполните карточку, чтобы сохранить данные пациента в системе.</p>
+                </div>
+                <a class="button ghost" th:if="${editing}" th:href="@{/patients}">Сбросить</a>
+            </div>
+            <form th:action="${editing} ? @{'/patients/update/' + ${patient.id}} : @{/patients}" th:object="${patient}" method="post" class="form" data-scroll-preserve>
+                <!-- Global errors -->
+                <div th:if="${#fields.hasAnyErrors()}" style="color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 12px; margin-bottom: 1rem;">
+                    <p style="margin: 0; font-weight: 500;">Пожалуйста, исправьте следующие ошибки:</p>
+                    <ul style="margin: 0.5rem 0 0 1.5rem; padding: 0;">
+                        <li th:each="err : ${#fields.allErrors()}" th:text="${err}">Ошибка</li>
+                    </ul>
+                </div>
+
+                <div class="form-grid">
+                    <label class="form-field" for="name">
+                        <span>Имя</span>
+                        <input id="name" type="text" th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'error' : ''" required>
+                        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: #ef4444; font-size: 0.85rem; font-weight: normal;">Ошибка имени</span>
+                    </label>
+                    <label class="form-field" for="birthDate">
+                        <span>Дата рождения</span>
+                        <input id="birthDate" type="date" th:field="*{birthDate}" th:classappend="${#fields.hasErrors('birthDate')} ? 'error' : ''" required>
+                        <span th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}" style="color: #ef4444; font-size: 0.85rem; font-weight: normal;">Ошибка даты</span>
+                    </label>
+                </div>
+                <label class="form-field" for="diagnosis">
+                    <span>Диагноз</span>
+                    <input id="diagnosis" type="text" th:field="*{diagnosis}" th:classappend="${#fields.hasErrors('diagnosis')} ? 'error' : ''" required>
+                    <span th:if="${#fields.hasErrors('diagnosis')}" th:errors="*{diagnosis}" style="color: #ef4444; font-size: 0.85rem; font-weight: normal;">Ошибка диагноза</span>
+                </label>
+                <div class="form-actions">
+                    <button class="button" type="submit" th:text="${editing} ? 'Обновить' : 'Добавить'"></button>
+                    <a class="button ghost" th:if="${editing}" th:href="@{/patients}">Отмена</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="card table-card" id="patient-table">
+            <div class="section-header">
+                <div>
+                    <h2>Список пациентов</h2>
+                    <p>Отслеживайте ключевые параметры и редактируйте записи в реальном времени.</p>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Дата рождения</th>
+                        <th>Диагноз</th>
+                        <th sec:authorize="hasRole('ADMIN')">Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="patientItem : ${patients}">
+                        <td th:text="${patientItem.id}" th:attr="data-label='ID'"></td>
+                        <td th:text="${patientItem.name}" th:attr="data-label='Имя'"></td>
+                        <td th:text="${patientItem.birthDate}" th:attr="data-label='Дата рождения'"></td>
+                        <td th:text="${patientItem.diagnosis}" th:attr="data-label='Диагноз'"></td>
+                        <td sec:authorize="hasRole('ADMIN')" class="actions" th:attr="data-label='Действия'">
+                            <a class="link" th:href="@{'/patients/edit/' + ${patientItem.id}}">Редактировать</a>
+                            <form th:action="@{'/patients/delete/' + ${patientItem.id}}" method="post" data-scroll-preserve>
+                                <button class="button danger" type="submit">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr class="empty-row" th:if="${#lists.isEmpty(patients)}">
+                        <td colspan="5" class="empty">Пока нет записей — добавьте первого пациента.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/scroll-preserve.js}"></script>
+</body>
+</html>

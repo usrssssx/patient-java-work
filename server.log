@@ -1,0 +1,140 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.example:patient-app >-----------------------
+[INFO] Building patient-app 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.5:run (default-cli) > test-compile @ patient-app >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ patient-app ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ patient-app ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ patient-app ---
+[INFO] skip non existing resourceDirectory /Users/daniilglusenko/Desktop/unik/JAVA/patient-java-work/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ patient-app ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< spring-boot:3.2.5:run (default-cli) < test-compile @ patient-app <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.2.5:run (default-cli) @ patient-app ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2025-12-12T15:57:27.268+03:00  INFO 16801 --- [           main] c.e.patientapp.PatientAppApplication     : Starting PatientAppApplication using Java 25 with PID 16801 (/Users/daniilglusenko/Desktop/unik/JAVA/patient-java-work/target/classes started by daniilglusenko in /Users/daniilglusenko/Desktop/unik/JAVA/patient-java-work)
+2025-12-12T15:57:27.269+03:00  INFO 16801 --- [           main] c.e.patientapp.PatientAppApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-12T15:57:27.548+03:00  INFO 16801 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-12-12T15:57:27.568+03:00  INFO 16801 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 2 JPA repository interfaces.
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/Users/daniilglusenko/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.20/tomcat-embed-core-10.1.20.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2025-12-12T15:57:27.795+03:00  INFO 16801 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2025-12-12T15:57:27.801+03:00  INFO 16801 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-12T15:57:27.801+03:00  INFO 16801 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2025-12-12T15:57:27.826+03:00  INFO 16801 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-12-12T15:57:27.826+03:00  INFO 16801 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 539 ms
+2025-12-12T15:57:27.839+03:00  INFO 16801 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-12-12T15:57:27.926+03:00  INFO 16801 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:patientsdb user=SA
+2025-12-12T15:57:27.927+03:00  INFO 16801 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-12-12T15:57:27.932+03:00  INFO 16801 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:patientsdb'
+2025-12-12T15:57:27.984+03:00  INFO 16801 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-12-12T15:57:28.015+03:00  INFO 16801 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2025-12-12T15:57:28.029+03:00  INFO 16801 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-12-12T15:57:28.129+03:00  INFO 16801 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-12-12T15:57:28.498+03:00  INFO 16801 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: create table patients (id bigint generated by default as identity, birth_date date not null, diagnosis varchar(255) not null, name varchar(255) not null, primary key (id))
+Hibernate: create table users (id bigint generated by default as identity, password varchar(255) not null, role varchar(255) not null, username varchar(255) not null, primary key (id))
+Hibernate: alter table if exists users drop constraint if exists UK_r43af9ap4edm43mmtq01oddj6
+Hibernate: alter table if exists users add constraint UK_r43af9ap4edm43mmtq01oddj6 unique (username)
+2025-12-12T15:57:28.530+03:00  INFO 16801 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-12-12T15:57:28.668+03:00  WARN 16801 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-12-12T15:57:28.792+03:00  INFO 16801 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6f12b637, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@eea0b48, org.springframework.security.web.context.SecurityContextHolderFilter@279ebd94, org.springframework.security.web.header.HeaderWriterFilter@46a9c368, org.springframework.web.filter.CorsFilter@5feb8e9a, org.springframework.security.web.csrf.CsrfFilter@526f8cb0, org.springframework.security.web.authentication.logout.LogoutFilter@4d682397, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@65b69ccb, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@121f9c52, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@47cf65f1, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6d5d1204, org.springframework.security.web.access.ExceptionTranslationFilter@3555d804, org.springframework.security.web.access.intercept.AuthorizationFilter@415419a4]
+2025-12-12T15:57:28.902+03:00  INFO 16801 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path ''
+2025-12-12T15:57:28.907+03:00  INFO 16801 --- [           main] c.e.patientapp.PatientAppApplication     : Started PatientAppApplication in 1.779 seconds (process running for 1.915)
+2025-12-12T15:57:38.278+03:00  INFO 16801 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-12T15:57:38.279+03:00  INFO 16801 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-12T15:57:38.284+03:00  INFO 16801 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+Hibernate: insert into patients (birth_date,diagnosis,name,id) values (?,?,?,default)
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+Hibernate: select u1_0.id,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: insert into users (password,role,username,id) values (?,?,?,default)
+Hibernate: select u1_0.id,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=?
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0 where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0 where p1_0.id=?
+Hibernate: update patients set birth_date=?,diagnosis=?,name=? where id=?
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+Hibernate: select p1_0.id,p1_0.birth_date,p1_0.diagnosis,p1_0.name from patients p1_0
+2025-12-12T17:19:34.232+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m5s728ms).
+2025-12-12T18:05:20.657+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m46s104ms).
+2025-12-12T18:55:42.268+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=50m21s612ms).
+2025-12-12T19:58:17.313+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h2m35s45ms).
+2025-12-12T20:19:40.585+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=19m23s98ms).
+2025-12-12T20:34:20.818+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m40s233ms).
+2025-12-12T21:04:52.318+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m31s500ms).
+2025-12-12T21:20:22.299+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m29s981ms).
+2025-12-12T21:50:24.954+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m2s655ms).
+2025-12-12T22:07:31.922+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m6s968ms).
+2025-12-12T22:23:01.940+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m30s18ms).
+2025-12-12T22:51:32.046+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=28m30s106ms).
+2025-12-12T23:07:02.787+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m30s741ms).
+2025-12-12T23:37:32.884+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m30s97ms).
+2025-12-12T23:52:37.563+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m4s679ms).
+2025-12-13T00:08:07.545+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m29s982ms).
+2025-12-13T00:38:37.449+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m29s904ms).
+2025-12-13T00:53:40.887+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m3s438ms).
+2025-12-13T01:16:36.653+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=22m55s766ms).
+2025-12-13T01:47:06.449+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m29s795ms).
+2025-12-13T01:54:39.164+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m32s716ms).
+2025-12-13T02:28:02.068+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=33m22s904ms).
+2025-12-13T02:43:32.027+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m29s959ms).
+2025-12-13T02:55:17.910+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m45s883ms).
+2025-12-13T03:25:48.693+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m30s783ms).
+2025-12-13T03:41:18.725+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m30s32ms).
+2025-12-13T03:56:20.451+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m1s726ms).
+2025-12-13T04:32:29.960+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m9s509ms).
+2025-12-13T04:48:00.828+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m30s868ms).
+2025-12-13T04:57:19.492+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=9m18s663ms).
+2025-12-13T05:27:49.435+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m29s944ms).
+2025-12-13T05:43:20.934+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m31s499ms).
+2025-12-13T06:13:22.376+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m1s442ms).
+2025-12-13T06:22:04.721+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m42s345ms).
+2025-12-13T14:05:51.169+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m42s527ms).
+2025-12-13T15:10:08.303+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h4m17s140ms).
+2025-12-13T15:12:22.690+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m14s388ms).
+2025-12-13T21:23:16.511+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m51s358ms).
+2025-12-13T21:41:21.975+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=18m5s465ms).
+2025-12-13T22:50:07.850+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h8m45s875ms).
+2025-12-13T23:26:35.868+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=36m28s18ms).
+2025-12-13T23:44:55.107+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=18m19s238ms).
+2025-12-13T23:58:00.409+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=13m5s303ms).
+2025-12-14T00:26:16.932+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=28m16s522ms).
+2025-12-14T00:45:01.344+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=18m44s413ms).
+2025-12-14T00:56:39.633+03:00  WARN 16801 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m38s289ms).
+2025-12-14T01:18:39.784+03:00  INFO 16801 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-12-14T01:18:39.816+03:00  INFO 16801 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-12-14T01:18:39.823+03:00  INFO 16801 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

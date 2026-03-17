@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .auth-container {
+            max-width: 450px;
+            margin: 4rem auto 0;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <main class="content auth-container">
+        <section class="card form-card">
+            <div class="section-header">
+                <div>
+                    <h2>Регистрация</h2>
+                    <p>Создайте новый аккаунт для работы в системе.</p>
+                </div>
+            </div>
+
+            <form th:action="@{/register}" th:object="${user}" method="post" class="form">
+                <label class="form-field" for="username">
+                    <span>Имя пользователя</span>
+                    <input id="username" type="text" th:field="*{username}" required>
+                </label>
+                <label class="form-field" for="password">
+                    <span>Пароль</span>
+                    <input id="password" type="password" th:field="*{password}" required>
+                </label>
+                <label class="form-field" for="role">
+                    <span>Роль</span>
+                    <select id="role" th:field="*{role}" style="padding: 0.7rem 1rem; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(248, 250, 252, 0.9);">
+                        <option value="USER">Пользователь</option>
+                        <option value="ADMIN">Администратор</option>
+                    </select>
+                </label>
+                <div class="form-actions" style="flex-direction: column; align-items: stretch;">
+                    <button class="button" type="submit">Зарегистрироваться</button>
+                    <a class="button ghost" th:href="@{/login}" style="color: var(--text-secondary); border-color: var(--card-border);">Уже есть аккаунт? Войти</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>
